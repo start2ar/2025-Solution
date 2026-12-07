@@ -14,7 +14,6 @@ boolean enabled = true
 string text = ""
 event mousemove pbm_mousemove
 event lbuttonup pbm_lbuttonup
-event lbuttondown pbm_lbuttondown
 end type
 global pfc_u_st_splitbar pfc_u_st_splitbar
 
@@ -258,6 +257,7 @@ event lbuttondown;//////////////////////////////////////////////////////////////
 //
 //	Description:	Starts a drag of the bar: the left button was pressed on it, so
 //						mousemove moves it until lbuttonup.
+//						Overrides u_st, which ignores clicks on labels.
 //
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -265,6 +265,7 @@ event lbuttondown;//////////////////////////////////////////////////////////////
 //
 //	Version
 //	2025	Initial version (#39)
+//	2025	Overrides the ancestor event that u_st now declares (#116)
 //
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -456,10 +457,7 @@ protected function integer of_lbuttonup (unsignedlong aul_flags, integer ai_xpos
 //
 //////////////////////////////////////////////////////////////////////////////
 
-Integer	li_cnt
-Integer 	li_deltax, li_deltay
 Integer	li_pointerx, li_pointery
-Integer	li_minx, li_maxx, li_miny, li_maxy
 
 // Validate required values.
 If ii_style <0 or ii_barwidth <0 Then 
@@ -1465,7 +1463,6 @@ public function integer of_sethorizontalpointer (string as_icon);///////////////
 //
 //////////////////////////////////////////////////////////////////////////////
 
-Integer	li_rc
 
 // Validate the argument.
 If IsNull(as_icon) Or Len(Trim(as_icon)) = 0 Then
@@ -1526,7 +1523,6 @@ public function integer of_setverticalpointer (string as_icon);/////////////////
 //
 //////////////////////////////////////////////////////////////////////////////
 
-Integer	li_rc
 
 // Validate the argument.
 If IsNull(as_icon) Or Len(Trim(as_icon)) = 0 Then
@@ -1880,9 +1876,6 @@ If ii_style <0 or ii_barwidth <0 Then
 End If
 
 DragObject					ldrg_Resize
-Rectangle					lr_Resize
-RoundRectangle				lrr_Resize
-Oval							lov_Resize
 
 If ii_style = HORIZONTAL Then
 	// Redraw the objects above the Horizontal Split Bar.
@@ -2981,7 +2974,24 @@ public function long of_getbarcolor ();/////////////////////////////////////////
 Return il_barcolor
 end function
 
-private function integer of_register_line_left (line aln_resize, integer ai_position);ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
+private function integer of_register_line_left (line aln_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_line_left
+//
+//	Access:  		private
+//
+//	Arguments:
+//	aln_resize		The line to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a line to the left/top objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
 iwo_leftTop[ii_leftTopBound]			= aln_resize
 ir_leftTopX[ii_leftTopBound]			= aln_resize.BeginX
 ir_leftTopY[ii_leftTopBound]			= aln_resize.BeginY
@@ -2992,7 +3002,24 @@ ii_leftTopPosition[ii_leftTopBound]	= ai_position
 Return 1
 end function
 
-private function integer of_register_oval_left (oval aov_resize, integer ai_position);ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
+private function integer of_register_oval_left (oval aov_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_oval_left
+//
+//	Access:  		private
+//
+//	Arguments:
+//	aov_resize		The oval to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a oval to the left/top objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
 iwo_leftTop[ii_leftTopBound]			= aov_resize
 ir_leftTopX[ii_leftTopBound]			= aov_resize.X
 ir_leftTopY[ii_leftTopBound]			= aov_resize.Y
@@ -3004,7 +3031,24 @@ Return 1
 
 end function
 
-private function integer of_register_round_rect_left (roundrectangle arr_resize, integer ai_position);ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
+private function integer of_register_round_rect_left (roundrectangle arr_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_round_rect_left
+//
+//	Access:  		private
+//
+//	Arguments:
+//	arr_resize		The round rectangle to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a round rectangle to the left/top objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
 iwo_leftTop[ii_leftTopBound]			= arr_resize
 ir_leftTopX[ii_leftTopBound]			= arr_resize.X
 ir_leftTopY[ii_leftTopBound]			= arr_resize.Y
@@ -3016,7 +3060,24 @@ Return 1
 
 end function
 
-private function integer of_register_rect_left (rectangle ar_resize, integer ai_position);ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
+private function integer of_register_rect_left (rectangle ar_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_rect_left
+//
+//	Access:  		private
+//
+//	Arguments:
+//	ar_resize		The rectangle to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a rectangle to the left/top objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
 iwo_leftTop[ii_leftTopBound]			= ar_resize
 ir_leftTopX[ii_leftTopBound]			= ar_resize.X
 ir_leftTopY[ii_leftTopBound]			= ar_resize.Y
@@ -3028,7 +3089,24 @@ Return 1
 
 end function
 
-private function integer of_register_drag_object_left (dragobject adrg_resize, integer ai_position);ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
+private function integer of_register_drag_object_left (dragobject adrg_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_drag_object_left
+//
+//	Access:  		private
+//
+//	Arguments:
+//	adrg_resize		The drag object to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a drag object to the left/top objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_leftTopBound							= UpperBound(iwo_leftTop[]) + 1
 iwo_leftTop[ii_lefttopbound]			= adrg_resize
 ir_leftTopX[ii_lefttopbound]			= adrg_resize.X
 ir_leftTopY[ii_lefttopbound]			= adrg_resize.Y
@@ -3040,7 +3118,24 @@ Return 1
 
 end function
 
-private function integer of_register_line_right (line aln_resize, integer ai_position);ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
+private function integer of_register_line_right (line aln_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_line_right
+//
+//	Access:  		private
+//
+//	Arguments:
+//	aln_resize		The line to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a line to the right/bottom objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
 iwo_rightBottom[ii_rightBottomBound]			= aln_resize
 ir_rightBottomX[ii_rightBottomBound]			= aln_resize.BeginX
 ir_rightBottomY[ii_rightBottomBound]			= aln_resize.BeginY
@@ -3051,7 +3146,24 @@ ii_rightBottomPosition[ii_rightBottomBound]	= ai_position
 Return 1
 end function
 
-private function integer of_register_oval_right (oval aov_resize, integer ai_position);ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
+private function integer of_register_oval_right (oval aov_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_oval_right
+//
+//	Access:  		private
+//
+//	Arguments:
+//	aov_resize		The oval to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a oval to the right/bottom objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
 iwo_rightBottom[ii_rightBottomBound]			= aov_resize
 ir_rightBottomX[ii_rightBottomBound]			= aov_resize.X
 ir_rightBottomY[ii_rightBottomBound]			= aov_resize.Y
@@ -3063,7 +3175,24 @@ Return 1
 
 end function
 
-private function integer of_register_round_rect_right (roundrectangle arr_resize, integer ai_position);ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
+private function integer of_register_round_rect_right (roundrectangle arr_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_round_rect_right
+//
+//	Access:  		private
+//
+//	Arguments:
+//	arr_resize		The round rectangle to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a round rectangle to the right/bottom objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
 iwo_rightBottom[ii_rightBottomBound]			= arr_resize
 ir_rightBottomX[ii_rightBottomBound]			= arr_resize.X
 ir_rightBottomY[ii_rightBottomBound]			= arr_resize.Y
@@ -3075,7 +3204,24 @@ Return 1
 
 end function
 
-private function integer of_register_rect_right (rectangle ar_resize, integer ai_position);ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
+private function integer of_register_rect_right (rectangle ar_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_rect_right
+//
+//	Access:  		private
+//
+//	Arguments:
+//	ar_resize		The rectangle to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a rectangle to the right/bottom objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_rightBottomBound						= UpperBound(iwo_rightBottom[]) + 1
 iwo_rightBottom[ii_rightBottomBound]			= ar_resize
 ir_rightBottomx[ii_rightBottomBound]			= ar_resize.X
 ir_rightBottomy[ii_rightBottomBound]			= ar_resize.Y
@@ -3087,7 +3233,24 @@ Return 1
 
 end function
 
-private function integer of_register_drag_object_right (dragobject adrg_resize, integer ai_position);ii_rightBottomBound 						= UpperBound(iwo_rightBottom[]) + 1
+private function integer of_register_drag_object_right (dragobject adrg_resize, integer ai_position);//////////////////////////////////////////////////////////////////////////////
+//
+//	Function:  		of_Register_drag_object_right
+//
+//	Access:  		private
+//
+//	Arguments:
+//	adrg_resize		The drag object to register.
+//	ai_position		The position of the object in relation to the splitbar.
+//
+//	Returns:  		integer
+//						1
+//
+//	Description:  	Adds a drag object to the right/bottom objects the split bar moves and
+//						resizes, saving its original position and size.
+//
+//////////////////////////////////////////////////////////////////////////////
+ii_rightBottomBound 						= UpperBound(iwo_rightBottom[]) + 1
 iwo_rightBottom[ii_rightBottomBound]			= adrg_resize
 ir_rightBottomX[ii_rightBottomBound]			= adrg_resize.X
 ir_rightBottomY[ii_rightBottomBound]			= adrg_resize.Y

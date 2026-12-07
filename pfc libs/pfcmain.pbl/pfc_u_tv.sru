@@ -12,7 +12,7 @@ integer textsize = -8
 integer weight = 400
 fontpitch fontpitch = variable!
 fontfamily fontfamily = swiss!
-string facename = "MS Sans Serif"
+string facename = "Segoe UI"
 long textcolor = 33554432
 borderstyle borderstyle = stylelowered!
 long picturemaskcolor = 553648127
@@ -619,8 +619,7 @@ public function long of_finditem (string as_attribute, any aa_target, long al_be
 //////////////////////////////////////////////////////////////////////////////
 
 Integer			li_next
-Long				ll_handle, ll_parent, ll_queue[]
-Treeviewitem	ltvi_item
+Long				ll_handle, ll_queue[]
 
 If IsNull(as_attribute) or IsNull(al_begin) or IsNull(ai_level) or &
 	IsNull(ab_respectcase) or IsNull(ab_fullcompare) Then Return -1
@@ -1410,7 +1409,6 @@ public function integer of_DiscardChildren (long al_handle);////////////////////
 
 Long					ll_Child, ll_Next, ll_Row
 n_ds			ads_obj
-TreeViewItem		ltvi_Item
 
 ll_Child = FindItem(ChildTreeItem!, al_Handle)
 Do While ll_Child > 0
@@ -1482,7 +1480,6 @@ public function long of_findfirstitemlevel (integer ai_level, long al_handle);//
 //
 //////////////////////////////////////////////////////////////////////////////
 
-Long					ll_Handle, ll_Found
 Integer				li_items, li_idx
 TreeViewItem		ltvi_Item
 any					la_find
@@ -1702,7 +1699,6 @@ public function long of_InsertItem (long al_parent, ref n_ds ads_obj, long al_ro
 //
 //////////////////////////////////////////////////////////////////////////////
 Integer				li_NewLevel, li_Index
-Any					la_Arg[20]
 TreeViewItem		ltvi_Parent, ltvi_New
 
 If al_Parent <> 0 Then
@@ -2011,7 +2007,6 @@ protected function integer of_setitemattributes (integer ai_index, ref n_ds ads_
 //
 //////////////////////////////////////////////////////////////////////////////
 
-Integer	li_Overlay
 
 SetPointer(Hourglass!)
 
@@ -2330,7 +2325,6 @@ public function integer of_setdatasource (integer ai_level, string as_datawindow
 //////////////////////////////////////////////////////////////////////////////
 
 Integer	li_NumDS, li_Cnt
-Boolean	lb_First
 String	ls_rc
 
 // Check arguments
@@ -3013,7 +3007,7 @@ public function integer of_printtree (long al_handle, boolean ab_canceldialog);/
 //						This function overloads the real of_PrintTree which is protected.  Use this
 //						format of the function when the same picture is desired for all levels of the tree.
 //
-//						This function will default to using "folder.bmp" for the picture and "foldopen.bmp"
+//						This function will default to using "pfc_tree_folder.svg" for the picture and "pfc_tree_folder_open.svg"
 //						for the selected picture.
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -3048,7 +3042,7 @@ public function integer of_printtree (long al_handle, boolean ab_canceldialog);/
 
 String	ls_Picts[10], ls_SelPicts[10]
 
-Return of_PrintTree(al_Handle, ab_CancelDialog, "folder.bmp", "foldopen.bmp", ls_Picts, ls_SelPicts)
+Return of_PrintTree(al_Handle, ab_CancelDialog, "pfc_tree_folder.svg", "pfc_tree_folder_open.svg", ls_Picts, ls_SelPicts)
 
 end function
 
@@ -3069,7 +3063,7 @@ public function integer of_printtree ();////////////////////////////////////////
 //						format of the function to print the entire tree with the same picture for all 
 //						levels.
 //
-//						This function will default to using "folder.bmp" for the picture and "foldopen.bmp"
+//						This function will default to using "pfc_tree_folder.svg" for the picture and "pfc_tree_folder_open.svg"
 //						for the selected picture.
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -3104,7 +3098,7 @@ public function integer of_printtree ();////////////////////////////////////////
 
 String	ls_Picts[10], ls_SelPicts[10]
 
-Return of_PrintTree(0, False, "folder.bmp", "foldopen.bmp", ls_Picts, ls_SelPicts)
+Return of_PrintTree(0, False, "pfc_tree_folder.svg", "pfc_tree_folder_open.svg", ls_Picts, ls_SelPicts)
 
 end function
 
@@ -3126,7 +3120,7 @@ public function integer of_printtree (long al_Handle);//////////////////////////
 //						This function overloads the real of_PrintTree which is protected.  Use this
 //						format of the function when the same picture is desired for all levels.
 //
-//						This function will default to using "folder.bmp" for the picture and "foldopen.bmp"
+//						This function will default to using "pfc_tree_folder.svg" for the picture and "pfc_tree_folder_open.svg"
 //						for the selected picture.
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -3161,7 +3155,7 @@ public function integer of_printtree (long al_Handle);//////////////////////////
 
 String	ls_Picts[10], ls_SelPicts[10]
 
-Return of_PrintTree(al_Handle, False, "folder.bmp", "foldopen.bmp", ls_Picts, ls_SelPicts)
+Return of_PrintTree(al_Handle, False, "pfc_tree_folder.svg", "pfc_tree_folder_open.svg", ls_Picts, ls_SelPicts)
 
 end function
 

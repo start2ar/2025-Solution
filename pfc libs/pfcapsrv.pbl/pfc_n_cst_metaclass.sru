@@ -602,7 +602,6 @@ public function boolean of_isancestorclass (string as_sourceclass, string as_anc
 //
 //////////////////////////////////////////////////////////////////////////////
 
-boolean	lb_ancestor
 classdefinition	lcd_source
 
 // Validate source classname
@@ -740,7 +739,6 @@ public function boolean of_iseventdefined (classdefinition acd_source, string as
 boolean	lb_found
 int		li_scripts
 int		li_cnt = 1
-scriptdefinition	lscrd_object
 
 // Check class definition
 if not isValid (acd_source) or isNull (acd_source) then
@@ -815,7 +813,6 @@ boolean	lb_found
 boolean	lb_implemented
 int		li_scripts
 int		li_cnt = 1
-scriptdefinition	lscrd_object
 
 // Check class definition
 if not isValid (acd_source) or isNull (acd_source) then
@@ -1231,7 +1228,7 @@ public function integer of_getscripts (classdefinition acd_class, scriptkind ask
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the script list
 //
 // ask_kind:			The type of script to be found expressed using
@@ -1300,7 +1297,7 @@ scriptdefinition lsd_script
 if isnull( acd_class ) or not isvalid( acd_class ) then return -1
 
 // if asked, append scripts found to the specified result list
-if ab_append = true then
+if ab_append then
 	li_index = upperbound( as_scriptslist )
 end if
 
@@ -1310,8 +1307,8 @@ for li_i = 1 to li_limit
 	lsd_script = acd_class.scriptlist[li_i]
 	
 	// Skip System script, if needed
-	if this.of_isSkipsystemmodeenabled( ) = true then
-		if this.of_issystemdefined( lsd_script ) = true then
+	if this.of_isSkipsystemmodeenabled( ) then
+		if this.of_issystemdefined( lsd_script ) then
 			continue
 		end if
 	end if
@@ -1322,8 +1319,8 @@ for li_i = 1 to li_limit
 		as_scriptslist[ li_index ] = lsd_script.name
 		
 		// check if it is Obsolete or not, if needed
-		if this.of_isnotifyObsoleteenabled( ) = true then
-			if this.of_isObsolete( lsd_script ) = true then
+		if this.of_isnotifyObsoleteenabled( ) then
+			if this.of_isObsolete( lsd_script ) then
 				// if, yes apply Obsolete label
 				as_scriptslist[ li_index ] += " (obs)"
 			end if
@@ -1342,7 +1339,7 @@ public function integer of_getscripts (string as_classname, string as_librarylis
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the script list
 // as_librarylist[]:			The library list where to find as_classname
 // ask_kind:			The type of script to be found expressed using
@@ -1471,7 +1468,7 @@ public function integer of_getscripts (string as_classname, scriptkind ask_kind,
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the script list
 // ask_kind:			The type of script to be found expressed using
 //						the ScriptKind enumerated values. For more
@@ -1538,7 +1535,7 @@ public function integer of_getscripts (string as_classname, scriptkind ask_kind,
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the script list
 // ask_kind:			The type of script to be found expressed using
 //						the ScriptKind enumerated values. For more
@@ -1604,7 +1601,7 @@ public function integer of_getscripts (string as_classname, string as_librarylis
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the script list
 // as_librarylist[]:			The library list where to find as_classname
 // ask_kind:			The type of script to be found expressed using
@@ -1671,7 +1668,7 @@ public function integer of_getscripts (classdefinition acd_class, scriptkind ask
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the script list
 // ask_kind:			The type of script to be found expressed using
 //						the ScriptKind enumerated values. For more
@@ -2823,7 +2820,6 @@ public function boolean of_isancestorclass (string as_sourceclass, string as_anc
 //
 //////////////////////////////////////////////////////////////////////////////
 
-boolean	lb_ancestor
 classdefinition	lcd_source
 
 // Validate source classname
@@ -2843,7 +2839,7 @@ public function boolean of_iseventdefined (string as_classname, string as_eventn
 //	Arguments:
 //	as_classname		classname to check if event is defined for
 //	as_eventname		event name to check if it is defined on as_classname
-//  as_librarylist[]		the library list from wich will be extracted the class information
+//  as_librarylist[]		the library list from which will be extracted the class information
 //
 //	Returns:
 //	boolean
@@ -2904,7 +2900,7 @@ public function boolean of_iseventimplemented (string as_classname, string as_ev
 //	Arguments:
 //	as_classname		classname to check if event is implemented for
 //	as_eventname		event name to check if it is implemented on as_classname
-//	as_librarylist[]		the library list from wich the class informaion will be extracted
+//	as_librarylist[]		the library list from which the class informaion will be extracted
 //
 //	Returns:
 //	boolean
@@ -2966,7 +2962,7 @@ public function boolean of_isfunctiondefined (string as_classname, string as_fun
 //	as_classname		classname to check if function is defined for
 //	as_functionname	function name to check if it is defined on as_classname
 //	as_argtype[]		array of argument data types that are signature of as_functionname
-//	as_librarylist[]		The library list from wich the class information will be extracted
+//	as_librarylist[]		The library list from which the class information will be extracted
 //
 //	Returns:
 //	boolean
@@ -3023,7 +3019,7 @@ public function integer of_getvariables (classdefinition acd_class, variablekind
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // ask_kind:			The type of variable to be found expressed using
@@ -3092,7 +3088,7 @@ variabledefinition lvd_variable
 if isnull( acd_class ) or not isvalid( acd_class ) then return -1
 
 // if asked, append variables found to the specified result list
-if ab_append = true then
+if ab_append then
 	li_index = upperbound( as_varslist )
 end if
 
@@ -3102,8 +3098,8 @@ for li_i = 1 to li_limit
 	lvd_variable = acd_class.variablelist[li_i]
 	
 	// Skip System defined variable, if needed
-	if this.of_IsSkipSystemModeEnabled( ) = true then
-		if this.of_isystsemdefined( lvd_variable ) = true then
+	if this.of_IsSkipSystemModeEnabled( ) then
+		if this.of_isystsemdefined( lvd_variable ) then
 			continue
 		end if
 	end if
@@ -3126,7 +3122,7 @@ public function integer of_getvariables (string as_classname, string as_libraryl
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the variables list
 // as_librarylist[]:			The library list where to find as_classname
 // avk_kind:			The type of variable to be found expressed using
@@ -3197,7 +3193,7 @@ public function integer of_getvariables (string as_classname, variablekind avk_k
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the variables list
 // avk_kind:			The type of variable to be found expressed using
 //						the VariableKind enumerated values. For more
@@ -3267,7 +3263,7 @@ protected function integer of_getvariables (string as_classname, variablekind av
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the variables list
 // avk_kind:			The type of variable to be found expressed using
 //						the VariableKind enumerated values. For more
@@ -3331,7 +3327,7 @@ public function integer of_getvariables (string as_classname, string as_libraryl
 // Access:			Public
 //
 // Arguments:
-// as_classname:		The name of the class from wich will be extracted
+// as_classname:		The name of the class from which will be extracted
 //						the variables list
 // as_librarylist[]:			The library list where to find as_classname
 // avk_kind:			The type of variable to be found expressed using
@@ -3396,7 +3392,7 @@ public function integer of_getglobalvariables (classdefinition acd_class, varacc
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 //
@@ -3462,7 +3458,7 @@ public function integer of_getinstancevariables (classdefinition acd_class, vara
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 //
@@ -3528,7 +3524,7 @@ public function integer of_getsharedvariables (classdefinition acd_class, varacc
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 //
@@ -3594,7 +3590,7 @@ public function integer of_getlocalvariables (classdefinition acd_class, varacce
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 //
@@ -3660,7 +3656,7 @@ public function integer of_getargumentvariables (classdefinition acd_class, vara
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 //
@@ -3726,7 +3722,7 @@ public function integer of_getargumentvariables (classdefinition acd_class, vara
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 //
@@ -3790,7 +3786,7 @@ public function integer of_getargumentvariables (classdefinition acd_class, ref 
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -3853,7 +3849,7 @@ if this.of_GetVariables( acd_class, variableargument!, public!,  ls_tmp, true ) 
 li_limit =upperbound( ls_tmp )
 
 // Handle append mode, if needed
-if ab_append = true then
+if ab_append then
 	li_startindex = upperbound( as_varslist )
 	for li_i = li_limit to li_end step -1
 		as_varslist[li_startindex + li_i] = ls_tmp[li_i]
@@ -3874,7 +3870,7 @@ public function integer of_getinstancevariables (classdefinition acd_class, ref 
 // Access:			Public
 //
 // instances:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -3937,7 +3933,7 @@ if this.of_GetVariables( acd_class, variableinstance!, public!,  ls_tmp, true ) 
 li_limit =upperbound( ls_tmp )
 
 // Handle append mode, if needed
-if ab_append = true then
+if ab_append then
 	li_StartIndex = upperbound( as_varslist )
 	for li_i = li_limit to li_end step -1
 		as_varslist[li_StartIndex + li_i] = ls_tmp[li_i]
@@ -3958,7 +3954,7 @@ public function integer of_getglobalvariables (classdefinition acd_class, ref st
 // Access:			Public
 //
 // globals:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4021,7 +4017,7 @@ if this.of_GetVariables( acd_class, variableglobal!, public!,  ls_tmp, true ) = 
 li_limit =upperbound( ls_tmp )
 
 // Handle append mode, if needed
-if ab_append = true then
+if ab_append then
 	li_StartIndex = upperbound( as_varslist )
 	for li_i = li_limit to li_end step -1
 		as_varslist[li_StartIndex + li_i] = ls_tmp[li_i]
@@ -4042,7 +4038,7 @@ public function integer of_getlocalvariables (classdefinition acd_class, ref str
 // Access:			Public
 //
 // locals:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4105,7 +4101,7 @@ if this.of_GetVariables( acd_class, variablelocal!, public!,  ls_tmp, true ) = -
 li_limit =upperbound( ls_tmp )
 
 // Handle append mode, if needed
-if ab_append = true then
+if ab_append then
 	li_StartIndex = upperbound( as_varslist )
 	for li_i = li_limit to li_end step -1
 		as_varslist[li_StartIndex + li_i] = ls_tmp[li_i]
@@ -4126,7 +4122,7 @@ public function integer of_getsharedvariables (classdefinition acd_class, ref st
 // Access:			Public
 //
 // shareds:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4189,7 +4185,7 @@ if this.of_GetVariables( acd_class, variableshared!, public!,  ls_tmp, true ) = 
 li_limit =upperbound( ls_tmp )
 
 // Handle append mode, if needed
-if ab_append = true then
+if ab_append then
 	li_StartIndex = upperbound( as_varslist )
 	for li_i = li_limit to li_end step -1
 		as_varslist[li_StartIndex + li_i] = ls_tmp[li_i]
@@ -4210,7 +4206,7 @@ public function integer of_getargumentvariables (classdefinition acd_class, ref 
 // Access:			Public
 //
 // Arguments:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4265,7 +4261,7 @@ public function integer of_getinstancevariables (classdefinition acd_class, ref 
 // Access:			Public
 //
 // instances:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4320,7 +4316,7 @@ public function integer of_getglobalvariables (classdefinition acd_class, ref st
 // Access:			Public
 //
 // globals:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4375,7 +4371,7 @@ public function integer of_getlocalvariables (classdefinition acd_class, ref str
 // Access:			Public
 //
 // locals:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4430,7 +4426,7 @@ public function integer of_getsharedvariables (classdefinition acd_class, ref st
 // Access:			Public
 //
 // shareds:
-// acd_class:		The  classdefinition from wich will be extracted
+// acd_class:		The  classdefinition from which will be extracted
 //						the variable list
 //
 // as_variableslist[]:	The array of string that will stant as result
@@ -4656,7 +4652,7 @@ public function integer of_getnestedclasses (classdefinition acd_class, integer 
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 // ai_handlingmode:	How to handle nested classes. Possible value are :
 //							- CST_ALL (1) 				- Both NonvVsual and Local Structure
@@ -4725,7 +4721,7 @@ lb_handleLocalStructure = (ai_handlingmode = cst_all) or (ai_handlingmode = cst_
 lb_handleNonVisual = (ai_handlingmode = cst_all) or (ai_handlingmode = cst_nonvisual )
 
 // if asked, append nested classes found to the specified result list
-if ab_append = true then
+if ab_append then
 	li_index = upperbound( as_classeslist )
 end if
 
@@ -4735,9 +4731,9 @@ for li_i = 1 to li_limit
 	lcd_class = acd_class.nestedclasslist[li_i]
 	
 	// Store current nested class into result list according to the specified handling mode 
-	lb_store = ( lb_handleLocalStructure = true and lcd_class.isstructure = true ) or (lb_handleNonVisual = true and lcd_class.isstructure = false )
+	lb_store = ( lb_handleLocalStructure and lcd_class.isstructure ) or (lb_handleNonVisual and Not lcd_class.isstructure )
 
-	if lb_store = true then
+	if lb_store then
 		li_index++
 		as_classeslist[ li_index ] = lcd_class.name
 	end if
@@ -4755,7 +4751,7 @@ public function integer of_getnestedclasses (classdefinition acd_class, integer 
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 // ai_handlingmode:	How to handle nested classes. Possible value are :
 //							- CST_ALL (1) 				- Both NonvVsual and Local Structure
@@ -4816,7 +4812,7 @@ public function integer of_getnestedclasses (classdefinition acd_class, ref stri
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 //
 // as_variableslist[]:	The array of string that will stand as result
@@ -4873,7 +4869,7 @@ public function integer of_getnestedclasses (classdefinition acd_class, ref stri
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -4931,7 +4927,7 @@ public function integer of_getnestednonvisual (classdefinition acd_class, ref st
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -4989,7 +4985,7 @@ public function integer of_getnestedstructure (classdefinition acd_class, ref st
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -5047,7 +5043,7 @@ public function integer of_getnestedstructure (classdefinition acd_class, ref st
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -5104,7 +5100,7 @@ public function integer of_getnestednonvisual (classdefinition acd_class, ref st
 // Access:			Public
 //
 // globals:
-// acd_class:			The  classdefinition from wich will be extracted
+// acd_class:			The  classdefinition from which will be extracted
 //							the variable list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -5162,10 +5158,10 @@ public function integer of_getnestedstructure (string as_classname, string as_li
 // Access:			Public
 //
 // globals:
-// as_classname:	The  classname of the class from wich will be extracted
+// as_classname:	The  classname of the class from which will be extracted
 //						the nested structure list
 //
-// as_librarylist[]:	The library list from wich will be extracted as_classname
+// as_librarylist[]:	The library list from which will be extracted as_classname
 //
 // as_classeslist[]:	The array of string that will stand as result
 //						list.
@@ -5225,10 +5221,10 @@ public function integer of_getnestedstructure (string as_classname, ref string a
 // Access:			Public
 //
 // globals:
-// as_classname:	The  classname of the class from wich will be extracted
+// as_classname:	The  classname of the class from which will be extracted
 //						the nested structure list
 //
-// as_librarylist[]:	The library list from wich will be extracted as_classname
+// as_librarylist[]:	The library list from which will be extracted as_classname
 //
 // as_classeslist[]:	The array of string that will stand as result
 //						list.
@@ -5288,7 +5284,7 @@ public function integer of_getnestedstructure (string as_classname, ref string a
 // Access:			Public
 //
 // globals:
-// as_classname:	The  classname of the class from wich will be extracted
+// as_classname:	The  classname of the class from which will be extracted
 //						the nested structure list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -5348,7 +5344,7 @@ public function integer of_getnestednonvisual (string as_classname, string as_li
 // Access:			Public
 //
 // globals:
-// as_classname:	The  classname from wich will be extracted
+// as_classname:	The  classname from which will be extracted
 //						the nesteed nonvisual list
 //
 // as_librarylist[]:	The library list from where will be extracted as_classname
@@ -5412,7 +5408,7 @@ public function integer of_getnestednonvisual (string as_classname, ref string a
 // Access:			Public
 //
 // globals:
-// as_classname:	The  classname from wich will be extracted
+// as_classname:	The  classname from which will be extracted
 //						the nesteed nonvisual list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -5474,7 +5470,7 @@ public function integer of_getnestednonvisual (string as_classname, ref string a
 // Access:			Public
 //
 // globals:
-// as_classname:	The  classname from wich will be extracted
+// as_classname:	The  classname from which will be extracted
 //						the nesteed nonvisual list
 //
 // as_classeslist[]:	The array of string that will stand as result
@@ -5962,8 +5958,8 @@ lcd_test = acd_sourceclass.ancestor
 do while isValid (lcd_test)
 	
 	// Skip system class, if Skip System Mode is enabled
-	if this.of_isskipsystemmodeenabled( ) = true then
-		if this.of_isSystemDefined( lcd_test ) = true then
+	if this.of_isskipsystemmodeenabled( ) then
+		if this.of_isSystemDefined( lcd_test ) then
 			lcd_test = lcd_test.ancestor
 			continue
 		end if

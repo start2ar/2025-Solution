@@ -12,7 +12,7 @@ integer textsize = -8
 integer weight = 400
 fontpitch fontpitch = variable!
 fontfamily fontfamily = swiss!
-string facename = "MS Sans Serif"
+string facename = "Segoe UI"
 long textcolor = 33554432
 borderstyle borderstyle = stylelowered!
 integer largepicturewidth = 32
@@ -404,7 +404,6 @@ event pfc_updatespending;///////////////////////////////////////////////////////
 constant integer NO_UPDATESPENDING =0
 Integer	li_rc
 PowerObject lpo_pending[]
-powerobject lpo_updatearray[]
 
 // Clear the pending by reference array.
 apo_pending = lpo_pending
@@ -3626,8 +3625,6 @@ public function integer of_reset ();////////////////////////////////////////////
 */
 //
 //////////////////////////////////////////////////////////////////////////////
-long 		ll_rootitem
-integer	li_index, li_level
 
 this.setredraw(false)
 

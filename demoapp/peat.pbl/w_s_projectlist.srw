@@ -37,8 +37,7 @@ public function string of_getprojectname ()
 public function integer of_refresh ()
 public subroutine of_setexplorer (boolean ab_switch)
 public subroutine of_setlistview (treeviewitem atvi_old, treeviewitem atvi_new)
-public function long of_getprojectid ()
-public function integer of_addnewproject (string as_name)
+public function long of_addnewproject (string as_name)
 end prototypes
 
 event peat_estimate;call w_sheet::peat_estimate;OpenWithParm(w_r_estimates, il_ProjectId)
@@ -242,14 +241,13 @@ CHOOSE CASE atvi_new.level
 			li_rc1 = lv_project_info.of_addColumn("estimated_cost","Est Cost",Right!,360)
 			li_rc1 = lv_project_info.of_addColumn("actual_cost","Act Cost",Right!,360)
 		END IF
+		CASE ELSE
+			// Other levels have no columns to show
 END CHOOSE
 
 end subroutine
 
-public function long of_getprojectid ();Return il_ProjectId
-end function
-
-public function integer of_addnewproject (string as_name);long 				ll_ret, ll_handle
+public function long of_addnewproject (string as_name);long 				ll_ret, ll_handle
 treeviewitem	ltv_local
 
 //This function is called after a new project has been added to refresh
@@ -332,10 +330,6 @@ event resize;call w_sheet::resize;IF IsValid(inv_explorer) THEN
 END IF
 end event
 
-event pfc_preopen;call super::pfc_preopen;// PFC security is only on when peat_security.ini is present
-If IsValid(gnv_app.inv_security) Then gnv_app.inv_security.of_SetSecurity(This)
-end event
-
 type tv_project_list from u_tv within w_s_projectlist
 integer y = 24
 integer width = 905
@@ -348,7 +342,7 @@ long statepicturemaskcolor = 1090519039
 end type
 
 event selectionchanged;call super::selectionchanged;INTEGER 			li_rc1
-LONG 				ll_row, ll_current
+LONG 				ll_row
 N_DS 				lds_current
 TreeViewItem 	ltvi_new, ltvi_old
 any 				la_any[20]

@@ -156,6 +156,8 @@ IF as_direction = "back" THEN
 			// to finish.  Since the user moved back, change the
 			// text back to next.
 			cb_next.Text = "&Next >"	
+		CASE ELSE
+			// Page 1 is the first page: there is no page before it
 		END CHOOSE
 		
 	// User pressed next
@@ -186,6 +188,8 @@ IF as_direction = "back" THEN
 			
 			// on the last datawindow, the next button should be changed to finish
 			cb_next.text = "&Finish"
+		CASE ELSE
+			// The last page shows Finish, so this function isn't called for it
 		END CHOOSE
 	END IF
 
@@ -258,7 +262,7 @@ private function boolean of_delete (string as_type);// This function will check 
 // displays the count).  If it does, the user will be warned that the dependent
 // rows will be deleted and ask if they wish to continue.  
 
-long	ll_row, ll_limit
+long	ll_row
 
 ll_row = idw_active.GetRow()
 IF idw_active.Object.dependent_count[ll_row] > 0 THEN
@@ -327,7 +331,7 @@ end on
 
 event open;call super::open;
 w_s_projectlist	w_Active
-string				ls_ini, ls_tag
+string				ls_ini
 
 // Get the project id sent in
 il_ProjectId = message.DoubleParm
@@ -548,6 +552,8 @@ ELSEIF this.object.start_date[1] > this.object.end_date[1] THEN
 	this.SetColumn("start_date")
 	lb_Error = TRUE
 	
+ELSE
+	// The project name and dates are valid
 END IF
 
 
@@ -623,7 +629,6 @@ event pfc_deleterow;// Override the ancestor and call the of_delete function to 
 // user before deleteing.  of_delete will return a true if the user still
 // wants to delete
 
-long	ll_row, ll_limit
 
 IF parent.of_delete("category") THEN
 	call super::pfc_deleterow
@@ -659,7 +664,6 @@ event pfc_deleterow;// Override the ancestor and call the of_delete function to 
 // user before deleteing.  of_delete will return a true if the user still
 // wants to delete
 
-long	ll_row, ll_limit
 
 IF parent.of_delete("category") THEN
 	call super::pfc_deleterow
@@ -697,7 +701,6 @@ event pfc_deleterow;// Override the ancestor and call the of_delete function to 
 // user before deleteing.  of_delete will return a true if the user still
 // wants to delete
 
-long	ll_row, ll_limit
 
 IF parent.of_delete("category") THEN
 	call super::pfc_deleterow

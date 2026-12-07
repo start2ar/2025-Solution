@@ -12,7 +12,7 @@ integer textsize = -8
 integer weight = 400
 fontpitch fontpitch = variable!
 fontfamily fontfamily = swiss!
-string facename = "MS Sans Serif"
+string facename = "Segoe UI"
 long textcolor = 50331647
 borderstyle borderstyle = stylelowered!
 integer largepicturewidth = 32
@@ -1153,7 +1153,7 @@ protected function integer of_setattributes (long al_row, ref listviewitem alvi_
 //
 //////////////////////////////////////////////////////////////////////////////
 
-Integer			li_Cnt, li_Cols, li_Overlay
+Integer			li_Cnt, li_Cols
 String			ls_Label, ls_Column
 
 // Determine how to handle the pictures
